@@ -1,5 +1,4 @@
 import os
-from supabase import create_client
 from dotenv import load_dotenv
 from pathlib import Path
 import shutil
@@ -25,6 +24,7 @@ def save_img_local(file:UploadFile):
 
 ## SUPABASE
 def supabase_client():
+    from supabase import create_client
     url = os.getenv("SUPABASE_URL")
     key = os.getenv("SUPABASE_KEY")
 

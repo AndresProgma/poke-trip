@@ -109,9 +109,7 @@ async def myHtml():
 
 @app.get("/htmltem", response_class=HTMLResponse)
 async def templating(request: Request):
-    return templates.TemplateResponse(
-        request, "index.html"
-    )
+    return templates.TemplateResponse(request, "index.html")
 
 
 @app.get("/htmlpokemon/{id}", response_class=HTMLResponse)
@@ -120,8 +118,7 @@ async def htmlpokemon(request: Request, id: int, session: SessionDep):
     if not (pokemon):
         raise HTTPException(status_code=404, detail=f"{id} Pokemon not found")
 
-    return templates.TemplateResponse(request, "pokemon.html",
-                                      {"pokemon": pokemon})
+    return templates.TemplateResponse(request,"pokemon.html",{"pokemon":pokemon})
 
 
 @app.get("/htmlpokemon", response_class=HTMLResponse)
@@ -162,6 +159,6 @@ async def pokemon_catched(
         level: Optional[int] = Form(None),
         session: Session = Depends(get_session)):
     new_pokemon = PokemonBase(name=name, type=type, level=level)
-    catched = await create_pokemon(new_pokemon, session)
+    catched = createPokemon_db(new_pokemon, session)
 
     return RedirectResponse("/pokemons", status_code=302)

@@ -4,11 +4,11 @@ from sqlmodel import Session, select
 from models.pokemon import PokemonBase, PokemonID, PokemonUpdate
 
 
-async def createPokemon_db(pokemon: PokemonBase, session: Session):
+def createPokemon_db(pokemon: PokemonBase, session: Session):
     new_pokemon = PokemonID.model_validate(pokemon)
     session.add(new_pokemon)
     session.commit()
-    await session.refresh(new_pokemon)
+    session.refresh(new_pokemon)
 
     return new_pokemon
 

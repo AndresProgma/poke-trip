@@ -7,14 +7,9 @@ from sqlmodel import SQLModel, Field
 
 
 class PokemonBase(SQLModel):
-    name: str | None = Field(default=None,
-                             min_length=3,
-                             max_length=64)
-    type: PokemonType | None = Field(default=None,
-                                     )
-    level: int | None = Field(default=None,
-                              gt=0,
-                              le=100)
+    name: str | None = Field(default=None, min_length=3,max_length=64)
+    type: PokemonType | None = Field(default=None,)
+    level: int | None = Field(default=None,gt=0,le=100)
     ##trainer_id:int | None = Field(foreign_key="trainerid.id")
     in_pocket: bool = Field(default=False)
 
@@ -26,6 +21,5 @@ class PokemonID(PokemonBase, table=True):
 class PokemonUpdate(PokemonBase):
     type: PokemonType = Field(None, exclude=True)
     name: str | None = Field(None,exclude=True)
-    level : int | None = Field(default=None,gt=1,
-                              le=100)
+    level : int | None = Field(default=None,gt=1,le=100)
     in_pocket: bool = Field(None, exclude=True)
